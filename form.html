@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Signup</title>
+  <style>
+    body {
+      background-color: #eaeaea;
+      font-family: "Lucida Grande", Tahoma, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .signup-box {
+      width: 360px;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .signup-header {
+      background: #e2edf7;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    .signup-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .signup-header img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .signup-body {
+      padding: 20px;
+    }
+
+    .signup-body .login-link {
+      font-size: 12px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .signup-body .login-link a {
+      color: #2672ec;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    label {
+      font-size: 13px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+      width: 100%;
+      padding: 6px;
+      font-size: 13px;
+      border: 1px solid #a0a0a0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+
+    .checkbox-label {
+      font-size: 12px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+    }
+
+    .checkbox-label input {
+      margin-right: 5px;
+    }
+
+    .signup-footer {
+      background: #e0edf7;
+      padding: 12px 20px;
+      border-top: 1px solid #ccc;
+      border-bottom-left-radius: 8px;
+      border-bottom-right-radius: 8px;
+      text-align: center;
+    }
+
+    .signup-footer button {
+      background: #dbeaf9;
+      border: 1px solid #888;
+      padding: 8px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .signup-footer button:hover {
+      background: #c9def1;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="signup-box">
+  <div class="signup-header">
+    <h2>Signup</h2>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSicSqdxVntxTW9Y3Xru7CQTQUh_A_G_9OrFg&s" alt="GIIT Logo">
+  </div>
+  <div class="signup-body">
+    <div class="login-link">
+      Already have an account? <a href="#">Login</a>.
+    </div>
+    <form id="signupForm" onsubmit="return validateForm()">
+      <label>Username:</label>
+      <input type="text" id="username" />
+
+      <label>Password:</label>
+      <input type="password" id="password" />
+
+      <label>Confirm Password:</label>
+      <input type="password" id="confirmPassword" />
+
+      <label>Email Address:</label>
+      <input type="email" id="email" />
+
+      <label>First Name:</label>
+      <input type="text" id="firstName" />
+
+      <label>Last Name:</label>
+      <input type="text" id="lastName" />
+
+      <div class="checkbox-label">
+        <input type="checkbox" id="terms" />
+        I have read the Grooveshark Terms of Service. (opens in a new window)
+      </div>
+
+      <div class="error" id="errorMsg"></div>
+
+      <div class="signup-footer">
+        <button type="submit">Signup</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function validateForm() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const email = document.getElementById("email").value.trim();
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName = document.getElementById("lastName").value.trim();
+    const terms = document.getElementById("terms").checked;
+    const errorMsg = document.getElementById("errorMsg");
+
+    if (!username || !password || !confirmPassword || !email || !firstName || !lastName) {
+      errorMsg.textContent = "All fields are required.";
+      return false;
+    }
+
+    if (password.length < 6) {
+      errorMsg.textContent = "Password must be at least 6 characters.";
+      return false;
+    }
+
+    if (password !== confirmPassword) {
+      errorMsg.textContent = "Passwords do not match.";
+      return false;
+    }
+
+    const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    if (!emailRegex.test(email)) {
+      errorMsg.textContent = "Enter a valid email address.";
+      return false;
+    }
+
+    if (!terms) {
+      errorMsg.textContent = "You must agree to the Terms of Service.";
+      return false;
+    }
+
+    errorMsg.textContent = "";
+    alert("Signup successful!");
+    return true;
+  }
+</script>
+
+</body>
+</html>
